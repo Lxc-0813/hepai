@@ -1,0 +1,10 @@
+{
+  "description": "合拍：私密歌单交集与 KTV 共同选歌",
+  "miniprogramRoot": "miniprogram/",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "appid": "touristappid",
+  "projectname": "hepai-ktv",
+  "compileType": "miniprogram",
+  "setting": { "es6": true, "postcss": true, "minified": true, "urlCheck": true, "enhance": true },
+  "condition": {}
+}

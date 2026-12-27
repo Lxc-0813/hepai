@@ -1,0 +1,19 @@
+<view class="page">
+  <view class="brand"><view class="brand-mark">≈</view>合拍<text class="eyebrow" style="margin-left:auto;font-size:18rpx">SING IN SYNC</text></view>
+  <view class="demo" wx:if="{{demo}}">当前为本机演示 · 配置云环境后支持微信好友同房</view>
+  <view style="margin-top:65rpx" class="kicker">YOUR TASTE, OUR CHORUS.</view>
+  <view class="title"><view>歌单各有偏爱，</view><view>总有一首<text style="color:#e9814e">我们都会。</text></view></view>
+  <view class="sub">把歌单留给自己，把共同旋律带进包厢。</view>
+  <view class="hero-art"><view class="circle one">你喜欢的</view><view class="circle two">我喜欢的</view><view class="note">♫</view><text class="art-caption">相交的地方，就是今晚的主场。</text></view>
+  <view class="card">
+    <view class="row"><text class="section-title">今晚，和谁合拍？</text><text class="pill">最多 12 人</text></view>
+    <view class="field"><text class="label">大家怎么称呼你</text><input value="{{nickname}}" maxlength="12" placeholder="给自己起个开麦昵称" data-field="nickname" bindinput="input"/></view>
+    <view class="field"><text class="label">给包厢取个名字</text><input value="{{roomName}}" maxlength="30" data-field="roomName" bindinput="input"/></view>
+    <button class="primary" style="margin-top:26rpx" bindtap="create" loading="{{busy}}" disabled="{{busy}}">＋ 创建我们的房间</button>
+    <view class="divider"/>
+    <view class="row"><input value="{{roomCode}}" data-field="roomCode" bindinput="input" placeholder="输入朋友发来的房间号" maxlength="12" style="flex:1"/><button class="secondary small" bindtap="join" disabled="{{busy}}">加入</button></view>
+    <view wx:if="{{lastRoom}}" class="link" style="margin-top:22rpx" bindtap="resume">继续上一次的房间 →</view>
+  </view>
+  <view class="notice" bindtap="privacy">♧ 完整歌单留在本机，只有命中的共同歌曲会公开。了解隐私机制 →</view>
+  <view class="sub" style="text-align:center;margin-top:35rpx;font-size:21rpx">建房间　→　各自导入　→　发现共同旋律</view>
+</view>

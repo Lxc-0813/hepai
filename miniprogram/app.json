@@ -1,0 +1,7 @@
+{
+  "pages": ["pages/home/index", "pages/room/index", "pages/import/index", "pages/privacy/index"],
+  "window": { "navigationBarTitleText": "合拍", "navigationBarBackgroundColor": "#f7f8f2", "navigationBarTextStyle": "black", "backgroundColor": "#f7f8f2" },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

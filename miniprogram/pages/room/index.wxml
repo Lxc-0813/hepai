@@ -1,0 +1,30 @@
+<view class="page" wx:if="{{room}}">
+ <view class="row"><view class="brand"><view class="brand-mark">≈</view>合拍</view><text class="pill">● {{demo?'本机演示':'房间已连接'}}</text></view>
+ <view class="demo" wx:if="{{demo}}">演示数据仅在当前设备；微信好友同房需配置云环境</view>
+ <view class="room-hero">
+  <view class="eyebrow">OUR LITTLE MUSIC ROOM</view><view class="room-name">{{room.name}}</view>
+  <view class="row"><text class="sub" bindtap="copy">房间号 {{room.id}} ⧉</text><text class="tiny">24 小时自动失效</text></view>
+  <view class="avatars"><view wx:for="{{room.members}}" wx:key="index" class="avatar a{{item.color}}">{{item.name}}</view><button class="avatar invite" open-type="share" disabled="{{demo}}">＋</button></view>
+  <view class="row"><text class="sub">{{room.ready}} / {{room.members.length}} 位朋友已准备好</text><button class="secondary small" open-type="share" disabled="{{demo}}">邀请好友 ↗</button></view>
+ </view>
+ <view class="card upload-card"><view class="row"><view><view class="section-title">{{room.mySubmitted?'你的歌单已就位':'带上你的拿手歌'}}</view><view class="sub" style="margin-top:8rpx">{{room.mySubmitted?'只有共同命中的歌会公开':'完整歌单留在你的设备'}}</view></view><button class="primary small" bindtap="importSongs">{{room.mySubmitted?'更新歌单':'导入歌单'}} ↗</button></view></view>
+ <view class="notice" bindtap="privacy">♧ 私密偏好放心藏，共同旋律一起唱。了解详情 →</view>
+ <button wx:if="{{demo}}" class="secondary small" style="margin-top:20rpx" bindtap="demoFriends">一键装入 4 人示例，体验共同歌单</button>
+ <view class="stats"><view><text class="stat-num">{{room.matches.length}}</text><text class="sub">首共同歌曲</text></view><view><text class="stat-num">{{room.queue.length}}</text><text class="sub">首待唱</text></view><view bindtap="rule"><text class="stat-num">{{room.mode==='all'?'全部':room.threshold+'+'}}</text><text class="sub">成员命中 · 调整</text></view></view>
+ <view class="row" style="margin-top:38rpx"><view class="tabs"><text class="{{tab==='matches'?'active':''}}" data-tab="matches" bindtap="tab">共同歌单</text><text class="{{tab==='queue'?'active':''}}" data-tab="queue" bindtap="tab">待唱 {{room.queue.length}}</text><text class="{{tab==='uncertain'?'active':''}}" data-tab="uncertain" bindtap="tab">存疑 {{uncertain.length}}</text></view><text class="link" bindtap="export">导出 ↗</text></view>
+ <input wx:if="{{tab==='matches'}}" placeholder="搜索歌名或歌手" value="{{search}}" bindinput="search" style="margin-top:24rpx;background:#fff"/>
+ <view class="card" style="padding:4rpx 24rpx" wx:if="{{tab==='matches'}}">
+  <view class="song" wx:for="{{visible}}" wx:key="hash"><view class="album c{{item.color}}">{{item.title}}</view><view class="song-copy"><view class="song-title">{{item.title}}</view><view class="song-meta">{{item.artist}} · {{item.count}} 人都听过</view></view><text class="vote {{item.voted?'voted':''}}" data-hash="{{item.hash}}" bindtap="vote">♡ {{item.votes}}</text><button class="add" data-hash="{{item.hash}}" bindtap="queue">{{item.queued?'✓':'＋'}}</button></view>
+  <view class="empty" wx:if="{{!visible.length}}">{{search?'没有找到这首歌':'等待朋友们导入歌单\n共同的旋律，马上就来。'}}</view>
+ </view>
+ <view class="card" style="padding:4rpx 24rpx" wx:if="{{tab==='queue'}}">
+  <view class="song" wx:for="{{queue}}" wx:key="hash"><text class="sub">{{index+1}}</text><view class="song-copy"><view class="song-title {{item.sung?'sung':''}}">{{item.title}}</view><view class="song-meta">{{item.artist}} · {{item.sung?'已唱':'待唱'}}</view></view><text wx:if="{{room.isHost}}" class="link" data-hash="{{item.hash}}" data-op="sung" bindtap="queue">{{item.sung?'重唱':'唱完'}}</text><text wx:if="{{room.isHost}}" class="muted" data-hash="{{item.hash}}" data-op="remove" bindtap="queue" style="padding:16rpx">×</text></view>
+  <view class="empty" wx:if="{{!queue.length}}">点歌曲旁的 ＋，安排今晚的合唱。</view>
+ </view>
+ <view class="card" style="padding:4rpx 24rpx" wx:if="{{tab==='uncertain'}}">
+  <view class="song" wx:for="{{uncertain}}" wx:key="hash"><text class="sub">{{index+1}}</text><view class="song-copy"><view class="song-title">{{item.title}}</view><view class="song-meta">{{item.own?'你的是：'+item.own.artist:'歌名相同，歌手不同'}}</view></view><text class="pill">存疑 · {{item.count}} 人</text></view>
+  <view class="empty" wx:if="{{!uncertain.length}}">没有歌名相同、歌手不同的曲目。</view>
+ </view>
+ <view class="card"><view class="section-title">朋友们的准备进度</view><view class="row" style="margin-top:20rpx" wx:for="{{room.members}}" wx:key="index"><text>{{item.name}} {{item.isMe?'（我）':''}}{{item.isHost?' · 房主':''}}</text><text class="pill">{{item.ready?'✓ 歌单已就位':'等待导入'}}</text></view></view>
+ <view class="row" style="margin-top:45rpx"><text class="link" bindtap="exit">退出房间</text><text wx:if="{{room.isHost}}" class="link" bindtap="close">结束并清空房间</text></view>
+</view>

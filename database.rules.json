@@ -1,0 +1,4 @@
+{
+  "hepai_rooms": {"read": false, "write": false},
+  "hepai_quotas": {"read": false, "write": false}
+}

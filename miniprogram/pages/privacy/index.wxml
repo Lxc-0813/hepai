@@ -1,0 +1,7 @@
+<view class="page"><view class="eyebrow">A LITTLE PRIVACY, A LOT OF MUSIC</view><view class="title" style="font-size:49rpx"><view>偏好属于你，</view><view>合唱属于我们。</view></view>
+<view class="card"><view class="section-title">01　完整歌单留在设备</view><view class="sub" style="margin-top:18rpx">原始歌名、歌手在本机解析和标准化。云端只接收加入房间盐值后的 SHA-256 摘要；为发现歌名相同、歌手不同的曲目，还会额外上传一层加盐的歌名摘要。解析网易云音乐、QQ 音乐或汽水音乐的公开歌单时，云函数只按链接读取歌名和歌手，不登录账号、不保存链接。当前没有调用外部 AI，也不读取音乐账号密码。</view></view>
+<view class="card"><view class="section-title">02　只有共同歌曲会公开</view><view class="sub" style="margin-top:18rpx">默认需要所有已加入成员都命中，至少 2 人。房主可调整为半数或至少 2 人。达到门槛后，由知晓该歌曲的成员设备公开名称，不公开每首歌属于谁。歌名相同、歌手不同的曲目单列为存疑，只公开歌名，歌手只在本机显示。</view></view>
+<view class="card"><view class="section-title">03　这不是密码学私有集合求交</view><view class="sub" style="margin-top:18rpx">歌曲是可枚举的公开内容，带盐摘要仍可能被猜测；恶意成员也可能通过反复导入推断喜好。请只邀请信任的朋友。已展示的共同歌曲无法从他人的记忆或截图中撤回。</view></view>
+<view class="card"><view class="section-title">04　你可以随时离开</view><view class="sub" style="margin-top:18rpx">退出房间立即撤回你的摘要。房主可结束并清空房间。房间 24 小时后拒绝访问；已附定时清理云函数配置，部署时需启用。当前设备缓存长期保留，直到你主动删除。</view></view>
+<view class="card"><view class="row"><view><view class="section-title">本机歌单</view><view class="sub">当前 {{count}} 首</view></view><button class="ghost small" bindtap="clear">删除本机歌单</button></view></view>
+</view>

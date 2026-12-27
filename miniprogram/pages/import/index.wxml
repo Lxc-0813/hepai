@@ -1,0 +1,9 @@
+<view class="page"><view class="eyebrow">BRING YOUR OWN PLAYLIST</view><view class="title" style="font-size:49rpx">带上你的拿手歌。</view><view class="sub">你尽管热爱，合拍只公开共同的部分。</view>
+ <view class="card"><view class="section-title">粘贴歌单内容</view><view class="sub" style="margin:12rpx 0 22rpx">每行一首：歌名 - 歌手，也支持 CSV / JSON。</view><textarea value="{{text}}" bindinput="input" maxlength="180000" placeholder="晴天 - 周杰伦&#10;十年 - 陈奕迅&#10;小幸运 - 田馥甄" style="height:370rpx"/>
+ <view class="actions"><button class="ghost small" bindtap="clipboard">从剪贴板粘贴</button><button class="ghost small" bindtap="file">导入文件</button></view><view class="link" style="margin-top:24rpx" bindtap="example">先用示例歌单试试 →</view></view>
+ <view class="notice" wx:if="{{link}}"><view wx:if="{{playlist}}">识别到「{{label}}」歌单链接。解析时由服务器访问{{label}}公开接口获取歌名和歌手，不读取你的账号，歌曲仍只保存在本机。</view><view wx:else>当前支持网易云音乐、QQ 音乐和汽水音乐的公开歌单。其他平台请在原平台导出歌名和歌手，粘贴或选择 TXT / CSV / JSON 文件。</view><button wx:if="{{playlist}}" class="ghost small" style="margin-top:16rpx" bindtap="resolveLink" disabled="{{resolving}}">{{resolving?'解析中…':'解析歌单'}}</button></view>
+ <view class="notice" wx:if="{{error}}">{{error}}</view>
+ <view class="card" wx:if="{{count}}"><view class="row"><text class="section-title">识别到 {{count}} 首歌曲</text><text class="pill">本机预览</text></view><view class="sub" style="margin-top:10rpx">去重 {{duplicates}} 首 · 忽略 {{rejected}} 行{{overflow?' · 超出 500 首已截取':''}}</view><view wx:for="{{preview}}" wx:key="key" class="row" style="margin-top:20rpx"><text>{{item.title}}</text><text class="sub">{{item.artist}}</text></view></view>
+ <view class="notice" bindtap="toggle">{{agreed?'☑':'☐'}} 同意公开达到房间门槛的共同歌曲名称；完整歌单仅保存在当前设备。</view>
+ <button class="primary" style="margin-top:28rpx" bindtap="submit" disabled="{{!count||!agreed||busy}}" loading="{{busy}}">确认导入 {{count||''}} 首 · 私密匹配</button><view class="link" bindtap="privacy" style="text-align:center;margin-top:25rpx">了解隐私机制与数据删除</view>
+</view>

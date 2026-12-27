@@ -1,0 +1,6 @@
+{
+ "name":"hepai-ktv","version":"1.0.0","private":true,"type":"commonjs",
+ "description":"合拍客户端与 Linux Web 服务端，附原生微信小程序",
+ "scripts":{"start":"node web/server.js","start:linux":"sh scripts/start-linux.sh","prepare":"node scripts/prepare.js","test":"node scripts/prepare.js && node tests/run.js && node tests/deployment.js"},
+ "engines":{"node":">=22.13"}
+}
